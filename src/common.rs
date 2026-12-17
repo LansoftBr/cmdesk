@@ -2227,6 +2227,12 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
 }
 
 pub fn load_custom_client() {
+    const DEFAULT_APP_NAME: &str = "CMDeskCliente";
+    *config::APP_NAME.write().unwrap() = DEFAULT_APP_NAME.to_owned();
+    config::BUILTIN_SETTINGS
+        .write()
+        .unwrap()
+        .insert("hide-powered-by-me".to_owned(), "Y".to_owned());
     #[cfg(debug_assertions)]
     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
         read_custom_client(data.trim());
